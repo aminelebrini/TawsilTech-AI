@@ -4,11 +4,24 @@ from sqlalchemy import engine_from_config
 from sqlalchemy import pool
 
 from alembic import context
+from app.core.config import settings
+from app.core.database import Base
+
+# Importi ga3 les 6 modèles bach Base.metadata i-3refhom
+from app.modules.zones.models import Zone
+from app.modules.livreurs.models import Livreur
+from app.modules.clients.models import Client
+from app.modules.destinataires.models import Destinataire
+from app.modules.colis.models import Colis
+from app.modules.historique.models import HistoriqueLivraison
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
 
+
+config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
+target_metadata = Base.metadata
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
 if config.config_file_name is not None:
@@ -18,7 +31,6 @@ if config.config_file_name is not None:
 # for 'autogenerate' support
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
-target_metadata = None
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
