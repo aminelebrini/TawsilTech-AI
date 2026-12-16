@@ -15,7 +15,7 @@ def get_zone_service(db: Session = Depends(get_db)):
     zone_repository = ZoneRepository(db)
     return ZoneService(zone_repository)
 
-@router.post("/", response_model=ZoneCreate, status_code=status.HTTP_201_CREATED)
+@router.post("/", response_model=ZoneResponse, status_code=status.HTTP_201_CREATED)
 def create_zone(zone: ZoneCreate, zone_service: ZoneService = Depends(get_zone_service)):
     zone_entity = mapper.to_zone_entity(zone)
     zone_create = zone_service.create_zone(zone_entity)

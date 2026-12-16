@@ -1,4 +1,3 @@
-from typing import List
 from sqlalchemy import Column, Integer, String, ForeignKey
 from sqlalchemy.orm import relationship
 from app.core.database import Base
@@ -14,4 +13,4 @@ class Livreur(Base):
     vehicule = Column(String, nullable=False)
     zone_id = Column(Integer, ForeignKey("zones.id"), nullable=False)
     zone = relationship("Zone", back_populates="livreurs")
-    colis = relationship(List["Colis"], back_populates="livreurs")
+    colis = relationship("Colis", back_populates="livreur")

@@ -1,5 +1,4 @@
-from typing import List
-from sqlalchemy import String, Text , Column, Integer, ForeignKey
+from sqlalchemy import String, Text, Column, Integer
 from sqlalchemy.orm import relationship
 from app.core.database import Base
 
@@ -13,4 +12,4 @@ class Destinataire(Base):
     email = Column(String, unique=True, nullable=False)
     telephone = Column(String, unique=True, nullable=False)
     adresse = Column(Text, nullable=False)
-    colis = relationship(List["Colis"], back_populates="destinataires")
+    colis = relationship("Colis", back_populates="destinataire")
