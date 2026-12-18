@@ -6,6 +6,7 @@ from app.modules.destinataires.router import router as destinataires_router
 from app.modules.historique.router import router as historique_router
 from app.modules.zones.router import router as zones_router
 from app.modules.livreurs.router import router as livreurs_router
+from app.modules.chatbot.router import router as chatbot_router
 
 app = FastAPI(title="TawsilTech-AI - SDMS")
 
@@ -16,3 +17,4 @@ app.include_router(colis_router)
 app.include_router(historique_router)
 app.include_router(zones_router)
 app.include_router(livreurs_router)
+app.include_router(chatbot_router)

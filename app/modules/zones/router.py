@@ -19,7 +19,7 @@ def get_zone_service(db: Session = Depends(get_db)):
 def create_zone(zone: ZoneCreate, zone_service: ZoneService = Depends(get_zone_service)):
     zone_entity = mapper.to_zone_entity(zone)
     zone_create = zone_service.create_zone(zone_entity)
-    return mapper.to_zone_create(zone_create)
+    return mapper.to_zone_response(zone_create)
 
 @router.put("/{zone_id}", response_model=ZoneResponse)
 def update_zone(zone_id: int, zone_update: ZoneUpdate, zone_service: ZoneService = Depends(get_zone_service)):

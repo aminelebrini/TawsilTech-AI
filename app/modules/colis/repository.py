@@ -57,12 +57,10 @@ class ColisRepository:
             )
             query = query.outerjoin(Livreur, Colis.livreur_id == Livreur.id).filter(
                 or_(
-                    Colis.numero_suivi.ilike(pattern),
                     Colis.description.ilike(pattern),
                     Client.nom.ilike(pattern),
                     Client.prenom.ilike(pattern),
                     Client.email.ilike(pattern),
-                    Client.telephone.ilike(pattern),
                     Destinataire.nom.ilike(pattern),
                     Destinataire.prenom.ilike(pattern),
                     Destinataire.email.ilike(pattern),
