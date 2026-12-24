@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends , status
 from sqlalchemy.orm import Session
 from app.core.database import get_db
+from app.modules.user.dependencies import get_current_user
 from app.modules.zones.service import ZoneService
 from app.modules.zones.schemas import ZoneCreate, ZoneUpdate, ZoneResponse
 from app.modules.zones.repository import ZoneRepository
@@ -9,6 +10,7 @@ from app.modules.zones import mapper
 router = APIRouter(
     prefix="/zones",
     tags=["Zones"],
+    dependencies=[Depends(get_current_user)]
 )
 
 def get_zone_service(db: Session = Depends(get_db)):

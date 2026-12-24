@@ -64,3 +64,8 @@ class ColisPage(BaseModel):
 class ColisTrackingResponse(BaseModel):
     colis: ColisResponse
     historique: list[HistoriqueResponse]
+
+class ColisPublicStatusResponse(BaseModel):
+    statut: ColisStatut
+    date_modification: datetime
+    ville_destination: str

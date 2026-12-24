@@ -10,8 +10,9 @@ from app.modules.destinataires.schemas import (
     DestinataireUpdate,
 )
 from app.modules.destinataires.service import DestinataireService
+from app.modules.user.dependencies import get_current_user
 
-router = APIRouter(prefix="/destinataires", tags=["Destinataires"])
+router = APIRouter(prefix="/destinataires", tags=["Destinataires"], dependencies=[Depends(get_current_user)])
 
 
 def get_destinataire_service(db: Session = Depends(get_db)):

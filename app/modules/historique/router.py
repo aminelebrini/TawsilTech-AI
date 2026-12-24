@@ -10,8 +10,9 @@ from app.modules.historique.schemas import (
     HistoriqueResponse,
 )
 from app.modules.historique.service import HistoriqueService
+from app.modules.user.dependencies import get_current_user
 
-router = APIRouter(prefix="/historique", tags=["Historique"])
+router = APIRouter(prefix="/historique", tags=["Historique"], dependencies=[Depends(get_current_user)])
 
 
 def get_historique_service(db: Session = Depends(get_db)):

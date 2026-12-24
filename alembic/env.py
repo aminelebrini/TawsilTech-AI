@@ -14,6 +14,7 @@ from app.modules.clients.models import Client
 from app.modules.destinataires.models import Destinataire
 from app.modules.colis.models import Colis
 from app.modules.historique.models import HistoriqueLivraison
+from app.modules.user.models import Utilisateur 
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

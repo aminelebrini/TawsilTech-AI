@@ -7,8 +7,9 @@ from app.modules.clients import mapper
 from app.modules.clients.repository import ClientRepository
 from app.modules.clients.schemas import ClientCreate, ClientResponse, ClientUpdate
 from app.modules.clients.service import ClientService
+from app.modules.user.dependencies import get_current_user
 
-router = APIRouter(prefix="/clients", tags=["Clients"])
+router = APIRouter(prefix="/clients", tags=["Clients"], dependencies=[Depends(get_current_user)])
 
 
 def get_client_service(db: Session = Depends(get_db)):

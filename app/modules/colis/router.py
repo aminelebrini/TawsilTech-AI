@@ -12,6 +12,7 @@ from app.modules.colis.schemas import (
     ColisPage,
     ColisPriorite,
     ColisResponse,
+    ColisPublicStatusResponse,
     ColisStatut,
     ColisStatusUpdate,
     ColisTrackingResponse,
@@ -24,9 +25,12 @@ from app.modules.historique.repository import HistoriqueRepository
 from app.modules.historique.schemas import HistoriqueResponse
 from app.modules.livreurs.repository import LivreurRepository
 from app.modules.zones.repository import ZoneRepository
+from app.modules.user.models import RoleEnum, Utilisateur as User
+from app.modules.user.dependencies import require_roles , get_current_user
 
-router = APIRouter(prefix="/colis", tags=["Colis"])
+router = APIRouter(prefix="/colis", tags=["Colis"] , dependencies=[Depends(get_current_user)])
 
+public_router = APIRouter(prefix="/public/colis", tags=["Colis Public"])
 
 def get_colis_service(db: Session = Depends(get_db)):
     return ColisService(
@@ -42,6 +46,18 @@ def get_historique_repository(db: Session = Depends(get_db)):
     return HistoriqueRepository(db)
 
 
+
+@public_router.get("/{colis_id}/status", response_model=ColisPublicStatusResponse)
+def get_colis_public_status(
+    colis_id: int,
+    service: ColisService = Depends(get_colis_service),
+):
+    colis = service.get(colis_id)
+    return ColisPublicStatusResponse(
+        statut=colis.statut,
+        date_modification=colis.date_modification,
+        ville_destination=colis.zone.nom if colis.zone else "Unknown"
+    )
 @router.post("/", response_model=ColisResponse, status_code=status.HTTP_201_CREATED)
 def create_colis(
     colis: ColisCreate,

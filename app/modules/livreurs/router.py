@@ -1,14 +1,16 @@
-gemifrom fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.modules.livreurs.service import LivreurService
 from app.modules.livreurs.schemas import LivreurCreate, LivreurUpdate, LivreurResponse
 from app.modules.livreurs.repository import LivreurRepository
 from app.modules.livreurs import mapper
+from app.modules.user.dependencies import get_current_user
 
 router = APIRouter(
     prefix="/livreur",
     tags=["Livreurs"],
+    dependencies=[Depends(get_current_user)]
 )
 
 def get_livreur_service(db: Session = Depends(get_db)):
