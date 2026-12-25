@@ -213,7 +213,11 @@ def update_colis_status(
     return mapper.to_colis_response(colis)
 
 
-@router.delete("/{colis_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete(
+    "/{colis_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    dependencies=[Depends(require_roles(RoleEnum.GESTIONNAIRE))],
+)
 def delete_colis(
     colis_id: int,
     service: ColisService = Depends(get_colis_service),
